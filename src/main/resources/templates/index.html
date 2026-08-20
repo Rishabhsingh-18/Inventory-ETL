@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Inventory ETL System</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+
+    background:#f4f7fb;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+
+}
+
+.container{
+
+    width:500px;
+    background:#fff;
+    padding:40px;
+    border-radius:12px;
+    box-shadow:0px 8px 25px rgba(0,0,0,0.15);
+    text-align:center;
+
+}
+
+h1{
+
+    color:#1565C0;
+    margin-bottom:10px;
+
+}
+
+.subtitle{
+
+    color:#666;
+    margin-bottom:30px;
+    font-size:15px;
+
+}
+
+.upload-box{
+
+    border:2px dashed #1565C0;
+    border-radius:10px;
+    padding:30px;
+    background:#fafafa;
+
+}
+
+input[type=file]{
+
+    width:100%;
+    padding:10px;
+    cursor:pointer;
+    margin-bottom:20px;
+
+}
+
+button{
+
+    background:#1565C0;
+    color:white;
+    border:none;
+    padding:12px 35px;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+
+}
+
+button:hover{
+
+    background:#0D47A1;
+
+}
+
+.success{
+
+    margin-top:25px;
+    color:green;
+    font-weight:bold;
+    font-size:16px;
+
+}
+
+.footer{
+
+    margin-top:35px;
+    color:#777;
+    font-size:13px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Inventory ETL System</h1>
+
+<p class="subtitle">
+Upload any CSV file to automatically create a MySQL table and load the data.
+</p>
+
+<div class="upload-box">
+
+<form action="/upload" method="post" enctype="multipart/form-data">
+
+<input type="file" name="file" required>
+
+<button type="submit">
+Upload CSV
+</button>
+
+</form>
+
+</div>
+
+<p class="success"
+   th:if="${message}"
+   th:text="${message}">
+</p>
+
+<div class="footer">
+
+Spring Boot | JDBC | MySQL | ETL Project
+
+</div>
+
+</div>
+
+</body>
+</html>
